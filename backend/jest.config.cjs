@@ -2,5 +2,6 @@ module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'node',
   roots: ['<rootDir>/tests'],
-  clearMocks: true
+  testPathIgnorePatterns: ['/tests/integration/'],
+  clearMocks: true,
 };
