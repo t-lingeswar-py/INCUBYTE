@@ -158,3 +158,21 @@ update readme and push to origin
 ### Review the backend advisories
 
 - Keep the 22 reported advisories visible in the final report. Investigate whether a tested, compatible remediation is available; don’t make an unvalidated Prisma major upgrade just to get a zero count. [Event Ticket Booking System Incubyte Assessment.pdf](file:///c%3A/Users/tella/Downloads/Event%20Ticket%20Booking%20System%20Incubyte%20Assessment.pdf)
+
+**Assistant:**
+
+Added the mandatory **My AI Usage** section, a complete available session-turn history file in `prompts/`, a test report, and the public repository link. Verified the initial npm audit result and found 22 advisories. Regular and dry-run audit remediation did not resolve them; the only proposed fix for the four high Prisma CLI findings is a major Prisma 7 upgrade, which was not applied without isolated migration and full-suite validation.
+
+GitHub Actions run [48972490363](https://github.com/t-lingeswar-py/INCUBYTE/actions/runs/48972490363) passed for the assessment commit, and explicit trigger run [48972603329](https://github.com/t-lingeswar-py/INCUBYTE/actions/runs/48972603329) also passed.
+
+---
+
+## Turn 8
+
+**User:**
+
+A comprehensive README.md file that includes:
+• A clear explanation of the project.
+• Detailed instructions on how to set up and run the project locally (both backend and frontend).
+• Screenshots of your final application in action.
+• The mandatory "My AI Usage" section.

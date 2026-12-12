@@ -194,7 +194,7 @@ Verified locally during this implementation:
 - PostgreSQL 16 migrations: passing.
 - PostgreSQL database-backed concurrency tests: 2 passing.
 - PostgreSQL `localhost:5432`: accepting connections.
-- GitHub Actions workflow: run [48970855726](https://github.com/t-lingeswar-py/INCUBYTE/actions/runs/48970855726) passed on commit `08fde0e`, including formatting, lint, unit tests, PostgreSQL migrations/concurrency tests, frontend tests, and both builds.
+- GitHub Actions workflow: assessment run [48972490363](https://github.com/t-lingeswar-py/INCUBYTE/actions/runs/48972490363) passed on commit `24276fa`, and the latest trigger run [48972603329](https://github.com/t-lingeswar-py/INCUBYTE/actions/runs/48972603329) passed on commit `4a37db1`. Each successful run included formatting, lint, unit tests, PostgreSQL migrations/concurrency tests, frontend tests, and both builds.
 - Live application verification: PostgreSQL, backend, and frontend were started locally; registration/login, event search, booking, booking cancellation, and admin seat management were exercised successfully.
 - Public repository: [https://github.com/t-lingeswar-py/INCUBYTE](https://github.com/t-lingeswar-py/INCUBYTE)
 - Frontend `npm audit`: zero advisories after updating Vitest to 4.1.12 (supported by Node 22 and Vite 7).

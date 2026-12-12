@@ -18,7 +18,9 @@
 
 ## GitHub Actions
 
-GitHub Actions run [48971390548](https://github.com/t-lingeswar-py/INCUBYTE/actions/runs/48971390548) passed for commit `6ba6f39`. It ran migrations, Prisma validation, formatting, linting, backend unit tests, PostgreSQL concurrency tests, frontend tests, and both builds.
+Assessment commit `24276fa` passed in GitHub Actions run [48972490363](https://github.com/t-lingeswar-py/INCUBYTE/actions/runs/48972490363). It ran migrations, Prisma validation, formatting, linting, backend unit tests, PostgreSQL concurrency tests, frontend tests, and both builds.
+
+The explicit trigger commit `4a37db1` also passed in GitHub Actions run [48972603329](https://github.com/t-lingeswar-py/INCUBYTE/actions/runs/48972603329).
 
 The workflow run status is also recorded in this repository's verification report.
 
