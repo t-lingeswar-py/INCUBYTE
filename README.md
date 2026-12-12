@@ -13,6 +13,16 @@ A PostgreSQL-backed event ticket booking application with an independently runna
 - Capacity edits are locked and checked against confirmed tickets; database checks enforce valid capacity, availability, quantity, and prices.
 - Responsive frontend pages for discovery, registration/login, event details, booking/cancellation, and admin event management.
 
+## Accomplishments
+
+- Built and verified the full Express and React event ticket booking application.
+- Added PostgreSQL-backed migrations and atomic booking/cancellation transactions.
+- Prevented concurrent bookings from overselling event seats.
+- Verified competing cancellations restore seats exactly once.
+- Captured discovery, event, booking, booking history, and admin dashboard workflows.
+- Configured GitHub Actions for formatting, linting, tests, builds, Prisma validation, migrations, and PostgreSQL concurrency tests.
+- Added the exact remaining backend dependency advisory assessment.
+
 ## Requirements
 
 - Node.js 22 or later.
