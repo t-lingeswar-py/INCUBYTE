@@ -31,31 +31,46 @@ export function createBookingRepository(prisma: PrismaClient): BookingRepository
   return {
     async book(userId, eventId, quantity) {
       return prisma.$transaction(async (transaction: BookingTransaction) => {
-        const updatedEvents = await transaction.$queryRaw<Array<{ price: Prisma.Decimal }>>`
-          UPDATE "Event"
-          SET "availableSeats" = "availableSeats" - ${quantity},
-              "updatedAt" = NOW()
-          WHERE "id" = ${eventId}::uuid
-            AND "availableSeats" >= ${quantity}
-            AND "startAt" > NOW()
-          RETURNING "price"
-        `;
+        const event = await transaction.event.findUnique({
+          where: { id: eventId },
+          select: { startAt: true, availableSeats: true, price: true },
+        });
+        if (!event) {
+          return { status: 'not_found' as const };
+        }
+        if (event.startAt <= new Date()) {
+          return { status: 'event_started' as const };
+        }
+        if (event.availableSeats < quantity) {
+          return { status: 'insufficient_seats' as const };
+        }
 
-        if (updatedEvents.length === 0) {
-          const event = await transaction.event.findUnique({
+        const updatedEvents = await transaction.event.updateMany({
+          where: {
+            id: eventId,
+            startAt: { gt: new Date() },
+            availableSeats: { gte: quantity },
+          },
+          data: {
+            availableSeats: { decrement: quantity },
+            updatedAt: new Date(),
+          },
+        });
+        if (updatedEvents.count !== 1) {
+          const currentEvent = await transaction.event.findUnique({
             where: { id: eventId },
-            select: { startAt: true },
+            select: { startAt: true, availableSeats: true },
           });
-          if (!event) {
+          if (!currentEvent) {
             return { status: 'not_found' as const };
           }
-          if (event.startAt <= new Date()) {
+          if (currentEvent.startAt <= new Date()) {
             return { status: 'event_started' as const };
           }
           return { status: 'insufficient_seats' as const };
         }
 
-        const unitPrice = updatedEvents[0].price;
+        const unitPrice = event.price;
         const total = unitPrice.mul(quantity);
         const booking = await transaction.booking.create({
           data: {

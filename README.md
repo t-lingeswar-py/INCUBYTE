@@ -157,11 +157,13 @@ Verified locally during this implementation:
 - ESLint for backend and frontend: passing.
 - Prettier format checks: passing.
 - Prisma schema validation: passing.
+- PostgreSQL 16 migrations: passing.
+- PostgreSQL database-backed concurrency tests: 2 passing.
+- PostgreSQL `localhost:5432`: accepting connections.
 - Frontend `npm audit`: zero advisories after updating Vitest to 4.1.12 (supported by Node 22 and Vite 7).
 
 Not verified locally:
 
-- PostgreSQL migrations and database-backed concurrency tests: PostgreSQL was unavailable at `localhost:5432`.
 - GitHub Actions: workflow is configured but has not been run on GitHub.
 - Backend dependency audit reports 22 advisories (18 moderate, 4 high). The moderate findings are in the Jest/glob/minimatch test-tooling dependency tree; the high findings include Prisma 6 CLI dependencies `deepmerge-ts` and `effect`. A compatible `npm audit fix` updated the lockfile but did not clear these findings. npm reports the high-severity fix as a breaking upgrade to Prisma 7.10.1; the project remains on Prisma 6 rather than applying an unvalidated major migration.
 - Screenshots were not captured because the application was not run against a live database.
