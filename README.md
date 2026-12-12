@@ -23,6 +23,12 @@ A PostgreSQL-backed event ticket booking application with an independently runna
 - Configured GitHub Actions for formatting, linting, tests, builds, Prisma validation, migrations, and PostgreSQL concurrency tests.
 - Added the exact remaining backend dependency advisory assessment.
 
+## My AI Usage
+
+- **Tools used:** GitHub Copilot in VS Code, using Copilot SDK agents and GitHub MCP tools.
+- **How I used it:** I used Copilot to inspect the codebase, implement and debug the PostgreSQL booking and cancellation transaction logic, run builds and tests, operate the local application, capture browser screenshots, prepare documentation, manage Git commits and the GitHub remote, and inspect GitHub Actions and npm audit results.
+- **Reflection:** AI accelerated repetitive setup and verification work and helped identify and correct concurrency behavior against PostgreSQL. I reviewed changes and ran the project checks rather than treating generated output as verified. Final decisions remained with the repository owner, and the remaining Prisma major-version upgrade was not applied without an isolated compatibility test.
+
 ## Requirements
 
 - Node.js 22 or later.
@@ -190,6 +196,7 @@ Verified locally during this implementation:
 - PostgreSQL `localhost:5432`: accepting connections.
 - GitHub Actions workflow: run [48970855726](https://github.com/t-lingeswar-py/INCUBYTE/actions/runs/48970855726) passed on commit `08fde0e`, including formatting, lint, unit tests, PostgreSQL migrations/concurrency tests, frontend tests, and both builds.
 - Live application verification: PostgreSQL, backend, and frontend were started locally; registration/login, event search, booking, booking cancellation, and admin seat management were exercised successfully.
+- Public repository: [https://github.com/t-lingeswar-py/INCUBYTE](https://github.com/t-lingeswar-py/INCUBYTE)
 - Frontend `npm audit`: zero advisories after updating Vitest to 4.1.12 (supported by Node 22 and Vite 7).
 
 ## Dependency audit
