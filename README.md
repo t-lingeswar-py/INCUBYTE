@@ -161,11 +161,17 @@ GitHub Actions runs formatting, lint, backend/frontend tests and builds, Prisma 
 
 ![Gather event discovery](screenshots/landing.png)
 
+![Event discovery search](screenshots/event-discovery-search.png)
+
+![Registration](screenshots/registration-verified.png)
+
 ![Event details and booking](screenshots/event-details.png)
 
 ![Booking confirmation](screenshots/booking-confirmation.png)
 
 ![My bookings](screenshots/my-bookings.png)
+
+![Booking cancellation](screenshots/booking-cancellation-verified.png)
 
 ![Admin dashboard](screenshots/admin-dashboard.png)
 
@@ -183,6 +189,7 @@ Verified locally during this implementation:
 - PostgreSQL database-backed concurrency tests: 2 passing.
 - PostgreSQL `localhost:5432`: accepting connections.
 - GitHub Actions workflow: run [48970855726](https://github.com/t-lingeswar-py/INCUBYTE/actions/runs/48970855726) passed on commit `08fde0e`, including formatting, lint, unit tests, PostgreSQL migrations/concurrency tests, frontend tests, and both builds.
+- Live application verification: PostgreSQL, backend, and frontend were started locally; registration/login, event search, booking, booking cancellation, and admin seat management were exercised successfully.
 - Frontend `npm audit`: zero advisories after updating Vitest to 4.1.12 (supported by Node 22 and Vite 7).
 
 ## Dependency audit
