@@ -53,7 +53,7 @@ The service name depends on the installed version; use the name printed by `Get-
 psql -U postgres -c "CREATE DATABASE event_ticket_booking;"
 ```
 
-PostgreSQL was not installed or listening on `localhost:5432` in the development environment used for this implementation, so database migrations and the PostgreSQL integration tests have not been run there.
+PostgreSQL 16 is supported locally and in GitHub Actions. Confirm that the service is running and listening on `localhost:5432` before running migrations or integration tests.
 
 ### 2. Configure and run the backend
 
@@ -147,6 +147,18 @@ The integration suite creates uniquely identified test users/events and deletes 
 
 GitHub Actions runs formatting, lint, backend/frontend tests and builds, Prisma validation/migrations, and the PostgreSQL integration suite against a PostgreSQL service.
 
+## Screenshots
+
+![Gather event discovery](screenshots/landing.png)
+
+![Event details and booking](screenshots/event-details.png)
+
+![Booking confirmation](screenshots/booking-confirmation.png)
+
+![My bookings](screenshots/my-bookings.png)
+
+![Admin dashboard](screenshots/admin-dashboard.png)
+
 ## Verification report
 
 Verified locally during this implementation:
@@ -160,10 +172,12 @@ Verified locally during this implementation:
 - PostgreSQL 16 migrations: passing.
 - PostgreSQL database-backed concurrency tests: 2 passing.
 - PostgreSQL `localhost:5432`: accepting connections.
+- GitHub Actions workflow: run [48970855726](https://github.com/t-lingeswar-py/INCUBYTE/actions/runs/48970855726) passed on commit `08fde0e`, including formatting, lint, unit tests, PostgreSQL migrations/concurrency tests, frontend tests, and both builds.
 - Frontend `npm audit`: zero advisories after updating Vitest to 4.1.12 (supported by Node 22 and Vite 7).
 
-Not verified locally:
+## Dependency audit
 
-- GitHub Actions: workflow is configured but has not been run on GitHub.
-- Backend dependency audit reports 22 advisories (18 moderate, 4 high). The moderate findings are in the Jest/glob/minimatch test-tooling dependency tree; the high findings include Prisma 6 CLI dependencies `deepmerge-ts` and `effect`. A compatible `npm audit fix` updated the lockfile but did not clear these findings. npm reports the high-severity fix as a breaking upgrade to Prisma 7.10.1; the project remains on Prisma 6 rather than applying an unvalidated major migration.
-- Screenshots were not captured because the application was not run against a live database.
+- Backend audit: 22 advisories remain (18 moderate and 4 high).
+- Moderate findings come through the Jest 30 test tooling and include `glob`, `minimatch`, `test-exclude`, and their Jest integration packages. These affect test/development tooling rather than the production API path.
+- High findings come through Prisma 6 CLI dependencies: `deepmerge-ts` (GHSA-ggr8-5vv4-36mx, stack exhaustion) and `effect` (GHSA-7589-6fvf-x4pw, ReDoS). The affected Prisma CLI/config surface is used for development, generation, and migrations; npm does not report a separate runtime Prisma client vulnerability.
+- npm recommends Prisma 7.10.1 as the fix. This requires a major upgrade, so the project remains on Prisma 6 until it can be tested separately against migrations and the full suite.
